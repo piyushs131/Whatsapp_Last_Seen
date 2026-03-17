@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <title>Chat Tracker</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{width:340px;font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f3;color:#111}
+    .header{background:#075e54;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+    .header h1{font-size:15px;font-weight:700}
+    .dot{width:10px;height:10px;border-radius:50%;background:#25d366;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}50%{box-shadow:0 0 0 6px rgba(37,211,102,0)}}
+    .signals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px}
+    .sig-card{background:#fff;border-radius:10px;padding:10px;text-align:center;border:2px solid transparent}
+    .sig-card .n{font-size:24px;font-weight:800;line-height:1}
+    .sig-card .lbl{font-size:9px;color:#888;margin-top:3px}
+    .sig-st{border-color:#c8e6c9}.sig-st .n{color:#2e7d32}
+    .sig-bt{border-color:#bbdefb}.sig-bt .n{color:#1e88e5}
+    .sig-lk{border-color:#e1bee7}.sig-lk .n{color:#7e57c2}
+    .total-row{background:#075e54;color:#fff;margin:0 12px 12px;border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+    .total-row .big{font-size:34px;font-weight:800}
+    .total-row .label{font-size:11px;opacity:.8}
+    .section-title{padding:0 14px 6px;font-size:11px;color:#075e54;font-weight:700;text-transform:uppercase}
+    .contacts{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+    .contact{background:#fff;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;border:1px solid #e8f0ea}
+    .avatar{width:34px;height:34px;border-radius:50%;background:#075e54;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+    .cname{font-weight:700;font-size:13px}
+    .cmeta{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+    .cbadge{font-size:9px;padding:1px 6px;border-radius:6px;font-weight:700;color:#fff}
+    .cb-st{background:#2e7d32}.cb-bt{background:#1e88e5}.cb-lk{background:#7e57c2}
+    .ctotal{margin-left:auto;font-size:20px;font-weight:800;color:#075e54}
+    .empty{text-align:center;padding:24px;color:#aaa;font-size:13px}
+    .footer{display:flex;border-top:1px solid #e0e0e0;background:#fff}
+    .footer button{flex:1;padding:11px;border:none;background:none;cursor:pointer;font-size:12px;color:#075e54;font-weight:600}
+    .footer button:hover{background:#f5f5f5}
+  </style>
+</head>
+<body>
+  <div class="header"><div class="dot"></div><h1>Chat Open Tracker</h1></div>
+  <div class="signals">
+    <div class="sig-card sig-st"><div class="n" id="s-st">0</div><div class="lbl">🟢 Status<br>Events</div></div>
+    <div class="sig-card sig-bt"><div class="n" id="s-bt">0</div><div class="lbl">✓✓ Blue Tick<br>Reads</div></div>
+    <div class="sig-card sig-lk"><div class="n" id="s-lk">0</div><div class="lbl">🔗 Link<br>Opens</div></div>
+  </div>
+  <div class="total-row">
+    <div><div class="label">Total Chat Opens</div><div class="big" id="grand">0</div></div>
+    <div style="text-align:right"><div class="label">Contacts</div><div style="font-size:22px;font-weight:800" id="cc">0</div></div>
+  </div>
+  <div class="section-title">Top Contacts</div>
+  <div class="contacts" id="clist"><div class="empty">Open WhatsApp Web to start</div></div>
+  <div class="footer">
+    <button id="btn-open">Open Dashboard</button>
+    <button id="btn-clear">Clear</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
